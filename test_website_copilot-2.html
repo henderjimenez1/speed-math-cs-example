@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sample Homepage</title>
+    <style>
+        :root{
+            --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --white:#f8fafc;
+            --radius:12px; --container:1100px;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            background:linear-gradient(180deg,#071027 0%,#071827 60%);
+            color:var(--white);
+            -webkit-font-smoothing:antialiased;
+        }
+        .wrap{max-width:var(--container);margin:40px auto;padding:24px;}
+        header{
+            display:flex;align-items:center;justify-content:space-between;gap:16px;
+        }
+        .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+        .logo{
+            width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:inline-grid;place-items:center;font-weight:700;
+        }
+        nav{display:flex;gap:16px;align-items:center}
+        a {color:var(--white);text-decoration:none}
+        .muted{color:var(--muted);font-size:0.95rem}
+        .btn{
+            background:linear-gradient(90deg,var(--accent),#7c3aed);border:none;color:white;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;
+        }
+
+        /* Hero */
+        .hero{
+            display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px;
+        }
+        .card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:var(--radius);padding:28px;box-shadow:0 6px 24px rgba(2,6,23,0.6);
+        }
+        h1{margin:0 0 8px 0;font-size:clamp(1.6rem,2.8vw,2.6rem)}
+        p.lead{margin:0;color:var(--muted);font-size:1rem}
+
+        /* Features */
+        .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+        .feature{padding:16px;border-radius:10px;background:rgba(255,255,255,0.02)}
+        .feature h4{margin:0 0 8px 0}
+        .feature p{margin:0;color:var(--muted);font-size:0.95rem}
+
+        /* Footer */
+        footer{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;color:var(--muted)}
+
+        /* Responsiveness */
+        @media (max-width:900px){
+            .hero{grid-template-columns:1fr;gap:18px}
+            .features{grid-template-columns:repeat(2,1fr)}
+        }
+        @media (max-width:560px){
+            header{flex-direction:column;align-items:flex-start}
+            nav{display:none}
+            .nav-toggle{display:inline-block}
+            .features{grid-template-columns:1fr}
+        }
+
+        .nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white);padding:8px 10px;border-radius:8px;cursor:pointer}
+        .mobile-nav{display:none;flex-direction:column;gap:10px;margin-top:12px}
+        .mobile-nav a{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02)}
+        .show{display:flex}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div class="brand">
+                <div class="logo">HC</div>
+                <div>
+                    <div>HomeCompany</div>
+                    <div class="muted" style="font-weight:500;font-size:0.85rem">Simple modern homepage</div>
+                </div>
+            </div>
+
+            <nav aria-label="Primary" id="main-nav">
+                <a href="#">Product</a>
+                <a href="#">Docs</a>
+                <a href="#">Pricing</a>
+                <a href="#" class="btn">Get Started</a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+        </header>
+
+        <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+            <a href="#">Product</a>
+            <a href="#">Docs</a>
+            <a href="#">Pricing</a>
+            <a href="#" class="btn" style="display:inline-block">Get Started</a>
+        </div>
+
+        <main>
+            <section class="hero">
+                <div class="card">
+                    <h1>Build beautiful web experiences</h1>
+                    <p class="lead">A minimal, responsive starting point for your next project. Lightweight, accessible, and easy to customize.</p>
+
+                    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+                        <a href="#" class="btn">Get Started</a>
+                        <a href="#" class="muted" style="align-self:center">Explore docs →</a>
+                    </div>
+
+                    <div class="features" style="margin-top:18px">
+                        <div class="feature">
+                            <h4>Performance</h4>
+                            <p>Small, fast, and optimized for real-world usage.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Accessible</h4>
+                            <p>Semantic markup and keyboard-friendly interactions.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Customizable</h4>
+                            <p>Easy to adapt with simple CSS variables and components.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <aside style="display:flex;flex-direction:column;gap:12px">
+                    <div class="card" style="text-align:center">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true" style="display:block;margin:0 auto 12px">
+                            <rect width="120" height="120" rx="20" fill="url(#g)"/>
+                            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+                        </svg>
+                        <h3 style="margin:6px 0">Ready in minutes</h3>
+                        <p class="muted" style="font-size:0.95rem;margin:0">Download, edit, and ship. No heavy frameworks required.</p>
+                    </div>
+
+                    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                        <label class="muted" for="email">Join our newsletter</label>
+                        <div style="display:flex;gap:8px">
+                            <input id="email" type="email" placeholder="you@company.com" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)" />
+                            <button class="btn">Subscribe</button>
+                        </div>
+                        <div class="muted" style="font-size:0.8rem">No spam. Unsubscribe anytime.</div>
+                    </div>
+                </aside>
+            </section>
+        </main>
+
+        <footer>
+            <div>© <span id="year"></span> HomeCompany</div>
+            <div class="muted">Made with care • Privacy • Terms</div>
+        </footer>
+    </div>
+
+    <script>
+        // small mobile nav toggle + year
+        const navToggle = document.getElementById('navToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        navToggle.addEventListener('click', () => {
+            const shown = mobileNav.classList.toggle('show');
+            navToggle.setAttribute('aria-expanded', String(shown));
+            mobileNav.setAttribute('aria-hidden', String(!shown));
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
